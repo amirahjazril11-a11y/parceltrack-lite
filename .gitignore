@@ -1,0 +1,5 @@
+config/secrets.php
+storage/logs/*
+storage/uploads/*
+!storage/logs/.gitkeep
+!storage/uploads/.gitkeep
