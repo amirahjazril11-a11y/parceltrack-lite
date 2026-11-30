@@ -45,3 +45,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
+<?php
+$title = 'Log in';
+$stub  = [
+    'register.php'        => 'Create a seller account',
+    'forgot_password.php' => 'Forgot your password?',
+    'track.php'           => 'Track a parcel without logging in',
+];
+require __DIR__ . '/_auth_top.php';
+?>
+<?php if ($error !== ''): ?>
+  <div class="alert alert-danger" role="alert"><?= e($error) ?></div>
+<?php endif; ?>
+
+<form method="post" action="">
+  <?= csrf_field() ?>
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" class="form-control" id="email" name="email" required
+           value="<?= e($_POST['email'] ?? '') ?>">
+  </div>
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" class="form-control" id="password" name="password" required>
+  </div>
+  <button type="submit" class="btn btn-primary btn-block">Log in</button>
+</form>
+<?php require __DIR__ . '/_auth_bottom.php'; ?>
